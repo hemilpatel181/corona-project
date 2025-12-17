@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body class="overflow-hidden">
+    <div class="d-flex vh-100">
+        <div class="container text-center">
+            <h2> Check COVID Data by State</h2>
+            <div class="d-flex flex-wrap justify-content-center mb-3 gap-2">
+                <input type="text" id="ctName" placeholder="Enter State Name" autocomplete="off">
+                <button id="check">Check</button>
+            </div>
+            <p id="output"></p>
+            <div id="cardContainer" class="d-flex align-items-center justify-content-center py-2">
+          
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("check").addEventListener("click", function () {
+            let ctName = document.getElementById("ctName").value.trim();
+            const url = "https://api.rootnet.in/covid19-in/stats/latest";
+
+            document.getElementById("output").innerHTML = "";
+            document.getElementById("cardContainer").innerHTML = "";
+            document.getElementById("ctName").value = ""
+
+            fetch(url)
+                .then(res => res.json())
+                .then(res => {
+                    let states = res.data.regional;
+                    let found = false;
+
+                    states.forEach((state) => {
+                        if (state.loc.toLowerCase() === ctName.toLowerCase()) {
+                            found = true;
+
+                            document.getElementById("cardContainer").innerHTML += `
+                            <div class="col-12 col-md-8 mx-auto">
+                                <div class="card shadow-lg border-0 custom-card h-100 p-3">
+                                    <div class="card-body">
+                                        <h4 class="card-title fw-bold text-accent mb-3">${state.loc}</h4>
+                                        <hr class="border-accent">
+                                        <p class="card-text">
+                                            <span class="fw-semibold text-label"> Total Cases:</span>
+                                            <span class="fw-bold text-danger">${state.totalConfirmed}</span>
+                                        </p>
+                                        <p class="card-text">
+                                            <span class="fw-semibold text-label"> Discharged:</span>
+                                            <span class="fw-bold text-success">${state.discharged}</span>
+                                        </p>
+                                        <p class="card-text">
+                                            <span class="fw-semibold text-label"> Deaths:</span>
+                                            <span class="fw-bold text-primary">${state.deaths}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        }
+                    });
+
+                    if (!found) {
+                        document.getElementById("output").innerHTML = "State not found. Please check the name.";
+                    }
+                });
+        });
+    </script>
+</body>
+
+</html>

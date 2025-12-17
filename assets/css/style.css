@@ -1,0 +1,127 @@
+body {
+    background: linear-gradient(120deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 60px;
+    color: #e5e7eb;
+}
+
+.container {
+    background: #1e2533;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    max-width: 800px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    color: #f4f5fc;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+input[type="text"] {
+    border-radius: 10px;
+    padding: 10px;
+    width: 70%;
+    background-color: #273043;
+    border: 1px solid #475569;
+    color: #f8fafc;
+    transition: 0.3s ease;
+    outline: none;
+}
+
+input[type="text"]::placeholder {
+    color: #9ca3af;
+}
+
+button {
+    border-radius: 10px;
+    padding: 10px 20px;
+    background-color: #37386d;
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #3c388b;
+}
+
+#output {
+    color: #f87171;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #1f2937;
+    border-radius: 12px;
+    color: #e5e7eb;
+}
+
+.card:hover {
+    
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+}
+
+.card-title {
+    color: #ced4f4 !important;
+}
+
+.card-body p {
+    font-size: 1rem;
+}
+
+.card-body span {
+    display: inline-block;
+}
+
+.card-text span.text-danger {
+    color: #f9a3a3 !important;
+}
+
+.card-text span.text-success {
+    color: #60a5fa !important;
+}
+
+.card-text span.text-secondary {
+    color: #005eff !important;
+}
+
+.color-bg {
+    background-color: #ffffff !important;
+}
+
+.custom-card {
+    background: linear-gradient(145deg, #1e2533, #202838);
+    border-radius: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #e5e7eb;
+}
+
+.custom-card:hover {
+    
+    box-shadow: 0 0 25px rgba(51, 53, 141, 0.4);
+}
+
+.text-accent {
+    color: #93c5fd;
+}
+
+.border-accent {
+    border-color: #252682;
+}
+
+.text-label {
+    color: #cbd5f5;
+}
+
+.card-text {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
